@@ -1,26 +1,26 @@
-\<p align="center">
-&#x20; \<img src="Assets/PinguiPro.png" alt="Pingui Pro" width="130">
-\</p>
+<p align="center">
+  <img src="Assets/PinguiPro.png" alt="Pingui Pro" width="130">
+</p>
 
-\<h1 align="center">Pingui Pro 2.0\</h1>
+<h1 align="center">Pingui Pro 2.0</h1>
 
-\<p align="center">
-&#x20; Herramienta de diagnóstico y administración de equipos en red.
-\</p>
+<p align="center">
+  Herramienta de diagnóstico y administración de equipos en red.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Versión-2.0-blue](https://img.shields.io/badge/Versión-2.0-blue)">
-&#x20; \<img src="[https://img.shields.io/badge/.NET-10-512BD4](https://img.shields.io/badge/.NET-10-512BD4)">
-&#x20; \<img src="[https://img.shields.io/badge/Lenguaje-C%23-239120](https://img.shields.io/badge/Lenguaje-C%23-239120)">
-&#x20; \<img src="[https://img.shields.io/badge/Plataforma-Windows-0078D6](https://img.shields.io/badge/Plataforma-Windows-0078D6)">
-&#x20; \<img src="[https://img.shields.io/badge/UI-Avalonia-8B44AC](https://img.shields.io/badge/UI-Avalonia-8B44AC)">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Versión-2.0-blue">
+  <img src="https://img.shields.io/badge/.NET-10-512BD4">
+  <img src="https://img.shields.io/badge/Lenguaje-C%23-239120">
+  <img src="https://img.shields.io/badge/Plataforma-Windows-0078D6">
+  <img src="https://img.shields.io/badge/UI-Avalonia-8B44AC">
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/facumesa/herramientaOSE/releases/latest](https://github.com/facumesa/herramientaOSE/releases/latest)">
-&#x20;   \<img src="[https://img.shields.io/badge/Descargar-Pingui%20Pro-2563EB?style=for-the-badge&logo=windows](https://img.shields.io/badge/Descargar-Pingui%20Pro-2563EB?style=for-the-badge\&logo=windows)" alt="Descargar Pingui Pro">
-&#x20; \</a>
-\</p>
+<p align="center">
+  <a href="https://github.com/facumesa/herramientaOSE/releases/latest">
+    <img src="https://img.shields.io/badge/Descargar-Pingui%20Pro-2563EB?style=for-the-badge&logo=windows" alt="Descargar Pingui Pro">
+  </a>
+</p>
 
 ---
 
@@ -36,25 +36,25 @@ Su objetivo es centralizar herramientas de consulta y acceso remoto en una únic
 
 Permite consultar el estado de un equipo, su dirección IP, los usuarios conectados y su unidad organizativa en Active Directory, además de acceder a herramientas de administración remota.
 
-\<p align="center">
-&#x20; \<img src="docs/screenshots/Interfaz Pingui Pro en modo oscuro-1.png" alt="Consulta individual" width="900">
-\</p>
+<p align="center">
+  <img src="docs/screenshots/Interfaz%20Pingui%20Pro%20en%20modo%20oscuro-1.png" alt="Consulta individual" width="900">
+</p>
 
 ### Consulta múltiple
 
 Permite consultar varios equipos simultáneamente, visualizar sus resultados y ejecutar acciones mediante un menú contextual.
 
-\<p align="center">
-&#x20; \<img src="docs/screenshots/Pantalla de consulta múltiple de Pingui Pro-2.png" alt="Consulta múltiple" width="900">
-\</p>
+<p align="center">
+  <img src="docs/screenshots/Pantalla%20de%20consulta%20m%C3%BAltiple%20de%20Pingui%20Pro-2.png" alt="Consulta múltiple" width="900">
+</p>
 
 ### Configuración
 
 Permite personalizar el rendimiento de la aplicación, los tiempos de espera, la resolución DNS y la ubicación de herramientas externas.
 
-\<p align="center">
-&#x20; \<img src="docs/screenshots/configuracion.png" alt="Configuración" width="900">
-\</p>
+<p align="center">
+  <img src="docs/screenshots/configuracion.png" alt="Configuración" width="900">
+</p>
 
 *Las imágenes de consulta individual y múltiple son recreaciones demostrativas con datos ficticios para proteger la confidencialidad de la infraestructura corporativa.*
 
@@ -98,16 +98,16 @@ Permite personalizar el rendimiento de la aplicación, los tiempos de espera, la
 
 ## Tecnologías utilizadas
 
-| Tecnología                    | Propósito                     |
-| ----------------------------- | ----------------------------- |
-| C#                            | Lenguaje de programación      |
-| .NET 10                       | Plataforma de desarrollo      |
-| Avalonia UI                   | Interfaz gráfica              |
-| AXAML                         | Diseño de interfaces          |
-| System.DirectoryServices      | Consultas a Active Directory  |
-| System.Net.NetworkInformation | Diagnóstico de conectividad   |
-| System.Text.Json              | Persistencia de configuración |
-| Git y GitHub                  | Control de versiones          |
+| Tecnología | Propósito |
+|---|---|
+| C# | Lenguaje de programación |
+| .NET 10 | Plataforma de desarrollo |
+| Avalonia UI | Interfaz gráfica |
+| AXAML | Diseño de interfaces |
+| System.DirectoryServices | Consultas a Active Directory |
+| System.Net.NetworkInformation | Diagnóstico de conectividad |
+| System.Text.Json | Persistencia de configuración |
+| Git y GitHub | Control de versiones |
 
 ## Arquitectura del proyecto
 
@@ -195,4 +195,10 @@ Desarrollador de Pingui Pro.
 
 ---
 
-\<p align="center">   \<img src="Assets/PinguiPro.png" alt="Pingui Pro" width="45">   \<br>   \<b>Pingui Pro 2.0\</b>   \<br>   Diagnóstico y administración de equipos. \</p>
+<p align="center">
+  <img src="Assets/PinguiPro.png" alt="Pingui Pro" width="45">
+  <br>
+  <b>Pingui Pro 2.0</b>
+  <br>
+  Diagnóstico y administración de equipos.
+</p>
