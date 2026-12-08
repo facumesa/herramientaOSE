@@ -1,0 +1,375 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PinguiPro.Views.IndividualView">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Margin="32,28,32,20">
+
+        <!-- ENCABEZADO -->
+
+        <StackPanel Grid.Row="0"
+                    Spacing="6"
+                    Margin="0,0,0,26">
+
+            <TextBlock Text="Consulta individual"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#F1F5F9"/>
+
+            <TextBlock Text="Consultá el estado de un equipo de la red."
+                       FontSize="14"
+                       Foreground="#94A3B8"/>
+
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Spacing="22">
+
+                <!-- BUSCADOR -->
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <TextBox x:Name="txtEquipo"
+                             Grid.Column="0"
+                             Watermark="Nombre del equipo o dirección IP"
+                             KeyDown="TxtEquipo_KeyDown"
+                             FontSize="15"
+                             Padding="14,13"
+                             Background="#1E2633"
+                             Foreground="#E2E8F0"
+                             BorderBrush="#354156"
+                             CornerRadius="8"/>
+
+                    <Button x:Name="btnConsultar"
+                            Grid.Column="1"
+                            Content="Consultar"
+                            Click="BtnConsultar_Click"
+                            Background="#2563EB"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            FontSize="14"
+                            Padding="26,13"
+                            Margin="12,0,0,0"
+                            CornerRadius="8"
+                            Cursor="Hand"
+                            VerticalAlignment="Stretch"/>
+
+                </Grid>
+
+                <!-- TARJETA DE RESULTADOS -->
+
+                <Border x:Name="panelResultado"
+                        Background="#171E29"
+                        BorderBrush="#303B4C"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="24">
+
+                    <StackPanel Spacing="22">
+
+                        <!-- NOMBRE Y ESTADO -->
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <StackPanel Spacing="4">
+
+                                <SelectableTextBlock  x:Name="txtNombreEquipo"
+                                           Text="PC12345"
+                                           FontSize="26"
+                                           FontWeight="Bold"
+                                           Foreground="#F1F5F9"/>
+
+                                <TextBlock Text="Información del equipo"
+                                           FontSize="12"
+                                           Foreground="#94A3B8"/>
+
+                            </StackPanel>
+
+                            <Border Grid.Column="1"
+                                    x:Name="bdEstado"
+                                    Background="#163B30"
+                                    CornerRadius="20"
+                                    Padding="14,8"
+                                    VerticalAlignment="Center">
+
+                                <StackPanel Orientation="Horizontal"
+                                            Spacing="8">
+
+                                    <Ellipse x:Name="elEstado"
+                                             Width="8"
+                                             Height="8"
+                                             Fill="#4ADE80"
+                                             VerticalAlignment="Center"/>
+
+                                    <TextBlock x:Name="txtEstado"
+                                               Text="En línea"
+                                               Foreground="#86EFAC"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </Grid>
+
+                        <!-- SEPARADOR -->
+
+                        <Border Height="1"
+                                Background="#303B4C"/>
+
+                        <!-- DATOS DEL EQUIPO -->
+
+                        <Grid ColumnDefinitions="*,*"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="24"
+                              RowSpacing="24">
+
+                            <!-- IP -->
+
+                            <StackPanel Grid.Row="0"
+                                        Grid.Column="0"
+                                        Spacing="7">
+
+                                <TextBlock Classes="fieldLabel"
+                                           Text="DIRECCIÓN IP"/>
+
+                                <SelectableTextBlock  Classes="fieldValue"
+                                           x:Name="txtIP"
+                                           Text="192.0.2.15"/>
+
+                            </StackPanel>
+
+                            <!-- USUARIO -->
+
+                            <StackPanel Grid.Row="0"
+                                        Grid.Column="1"
+                                        Spacing="7">
+
+                                <TextBlock Classes="fieldLabel"
+                                           Text="USUARIO CONECTADO"/>
+
+                                <SelectableTextBlock x:Name="txtUsuario"
+                                                     Classes="fieldValue"
+                                                     Text="-"/>
+
+                            </StackPanel>
+
+                            <!-- DNS -->
+
+                            <StackPanel Grid.Row="1"
+                                        Grid.Column="0"
+                                        Spacing="7">
+
+                                <TextBlock Classes="fieldLabel"
+                                           Text="DNS"/>
+
+                                <SelectableTextBlock  Classes="fieldValue"
+                                           x:Name="txtDNS"
+                                           Text="Resuelto"/>
+
+                            </StackPanel>
+
+                            <!-- HORA -->
+
+                            <StackPanel Grid.Row="1"
+                                        Grid.Column="1"
+                                        Spacing="7">
+
+                                <TextBlock Classes="fieldLabel"
+                                           Text="HORA DE CONSULTA"/>
+
+                                <SelectableTextBlock  Classes="fieldValue"
+                                           x:Name="txtHora"
+                                           Text="08:45:12"/>
+
+                            </StackPanel>
+
+                        </Grid>
+
+                        <Border Height="1"
+                                Background="#303B4C"/>
+
+                        <!-- UNIDAD ORGANIZATIVA -->
+
+                        <StackPanel Spacing="8">
+
+                            <TextBlock Classes="fieldLabel"
+                                       Text="UNIDAD ORGANIZATIVA"/>
+
+                            <SelectableTextBlock  x:Name="txtOU"
+                                       Text="Montevideo / TI / Sistemas Corporativos"
+                                       FontSize="15"
+                                       Foreground="#E2E8F0"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ACCIONES RAPIDAS -->
+
+                <StackPanel x:Name="panelAcciones" Spacing="12">
+
+                    <TextBlock Text="Acciones rápidas"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="#CBD5E1"/>
+
+                    <Grid ColumnDefinitions="*,*,*,*,*"
+                          ColumnSpacing="10">
+
+                        <!-- RDP -->
+
+                        <Button Grid.Column="0"
+                                Click="BtnRDP_Click"
+                                Classes="action"
+                                x:Name="btnRDP"
+                                ToolTip.Tip="Abrir escritorio remoto">
+
+                            <StackPanel Spacing="8">
+
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          HorizontalAlignment="Center"
+                                          Data="F0 M1,3 H23 V17 H1 Z M3,5 H21 V15 H3 Z M11,17 H13 V20 H11 Z M7,20 H17 V22 H7 Z M8,10 L12,6 L16,10 L14.6,11.4 L13,9.8 V14 H11 V9.8 L9.4,11.4 Z"/>
+
+                                <TextBlock Text="RDP"
+                                           HorizontalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- CARPETA C$ -->
+
+                        <Button Grid.Column="1"
+                                Classes="action"
+                                x:Name="btnCarpeta"
+                                Click="BtnCarpeta_Click"
+                                ToolTip.Tip="Abrir carpeta administrativa C$">
+
+                            <StackPanel Spacing="8">
+
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          HorizontalAlignment="Center"
+                                          Data="F0 M1,4 H9 L12,7 H21 V10 H23 L20,21 H1 Z M3,6 V10 H19 V9 H11 L8,6 Z M3,12 V19 H18.5 L20.5,12 Z"/>
+
+                                <TextBlock Text="Abrir C$"
+                                           HorizontalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- PSEXEC -->
+
+                        <Button Grid.Column="2"
+                                Classes="action"
+                                x:Name="btnPsExec"
+                                Click="BtnPsExec_Click"
+                                ToolTip.Tip="Abrir CMD remoto con PsExec">
+
+                            <StackPanel Spacing="8">
+
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          HorizontalAlignment="Center"
+                                          Data="F0 M1,3 H23 V21 H1 Z M3,5 H21 V19 H3 Z M6,7 L12,12 L6,17 L4.7,15.5 L9,12 L4.7,8.5 Z M13,15 H19 V17 H13 Z"/>
+
+                                <TextBlock Text="PsExec"
+                                           HorizontalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- POWERSHELL -->
+
+                        <Button Grid.Column="3"
+                                Classes="action"
+                                x:Name="btnPowerShell"
+                                Click="BtnPowerShell_Click"
+                                ToolTip.Tip="Abrir sesión remota de PowerShell">
+
+                            <StackPanel Spacing="8">
+
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          HorizontalAlignment="Center"
+                                          Data="F0 M4,3 H24 L20,21 H0 Z M5.6,5 L2.5,19 H18.4 L21.5,5 Z M8,7 L14,12 L6,17 L5,15.3 L10.7,11.7 L6.7,8.5 Z M13,15 H18 V17 H13 Z"/>
+
+                                <TextBlock Text="PowerShell"
+                                           HorizontalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                        <!-- QUERY USER -->
+
+                        <Button Grid.Column="4"
+                                Classes="action"
+                                x:Name="btnQueryUser"
+                                Click="BtnQueryUser_Click"
+                                ToolTip.Tip="Consultar usuarios conectados">
+
+                            <StackPanel Spacing="8">
+
+                                <PathIcon Width="24"
+                                          Height="24"
+                                          HorizontalAlignment="Center"
+                                          Data="F0 M9,2 A4,4 0 1 0 9,10 A4,4 0 1 0 9,2 Z M9,4 A2,2 0 1 0 9,8 A2,2 0 1 0 9,4 Z M1,21 V17 Q1,12 9,12 Q17,12 17,17 V21 H15 V17 Q15,14 9,14 Q3,14 3,17 V21 Z M16,3 A4,4 0 0 1 16,11 V9 A2,2 0 0 0 16,5 Z M18,13 Q23,14 23,18 V21 H21 V18 Q21,16 18,15 Z"/>
+
+                                <TextBlock Text="Query User"
+                                           HorizontalAlignment="Center"/>
+
+                            </StackPanel>
+
+                        </Button>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+        <!-- BARRA DE ESTADO -->
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto"
+              Margin="0,18,0,0">
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="8">
+
+                <Ellipse Width="8"
+                         Height="8"
+                         Fill="#4ADE80"
+                         VerticalAlignment="Center"/>
+
+                <TextBlock x:Name="txtBarraEstado"
+                           Text="Consulta finalizada"
+                           FontSize="12"
+                           Foreground="#94A3B8"/>
+
+            </StackPanel>
+
+            <TextBlock Grid.Column="1"
+                       Text="Consulta individual"
+                       FontSize="11"
+                       Foreground="#64748B"/>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,61 @@
+# Compilacion de .NET
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+# Publicaciones y ejecutables
+Publicacion/
+publish/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.nupkg
+*.snupkg
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Avalonia
+.avalonia-build-tasks/
+
+# Pruebas y cobertura
+TestResults/
+coverage/
+
+# Archivos temporales
+*.tmp
+*.cache
+*.log
+*.bak
+
+# Configuracion local y secretos
+settings.json
+appsettings.Local.json
+appsettings.*.Local.json
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store

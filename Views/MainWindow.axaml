@@ -1,0 +1,276 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="using:PinguiPro.Views"
+        x:Class="PinguiPro.Views.MainWindow"
+        Icon="/Assets/PinguiPro.ico"
+        Title="Pingui Pro"
+        Width="1100"
+        Height="700"
+        MinWidth="900"
+        MinHeight="750"
+        WindowStartupLocation="CenterScreen"
+        Background="#10141C"
+        FontFamily="Segoe UI">
+
+    <!-- ESTILOS -->
+
+    <Window.Styles>
+
+        <Style Selector="Button.nav">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,13"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="Button.nav:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#252E3D"/>
+        </Style>
+
+        <Style Selector="Button.nav.active">
+            <Setter Property="Background" Value="#263C60"/>
+            <Setter Property="Foreground" Value="#BFDBFE"/>
+        </Style>
+
+        <!-- ICONOS DE NAVEGACION -->
+
+        <Style Selector="PathIcon.navIcon">
+            <Setter Property="Width" Value="20"/>
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style Selector="Button.action">
+            <Setter Property="Background" Value="#202C3E"/>
+            <Setter Property="Foreground" Value="#BFDBFE"/>
+            <Setter Property="BorderBrush" Value="#354156"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,14"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="Button.action:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#304664"/>
+        </Style>
+
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="Foreground" Value="#8493A8"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+
+        <Style Selector="SelectableTextBlock.fieldValue">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="240,*">
+
+        <!-- ================================== -->
+        <!-- MENU LATERAL                       -->
+        <!-- ================================== -->
+
+        <Border Grid.Column="0"
+                Background="#191F2A"
+                Padding="16">
+
+            <Grid RowDefinitions="Auto,*,Auto">
+
+                <!-- LOGO Y NOMBRE -->
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="12"
+                            Margin="0,0,0,20">
+
+                    <Image Source="/Assets/PinguiPro.png"
+                           Width="48"
+                           Height="48"
+                           Stretch="Uniform"
+                           VerticalAlignment="Center"/>
+
+                    <StackPanel VerticalAlignment="Center"
+                                Spacing="3">
+
+                        <TextBlock Text="Pingui Pro"
+                                   FontSize="21"
+                                   FontWeight="Bold"
+                                   Foreground="#F1F5F9"/>
+
+                        <TextBlock Text="Versión 2.0"
+                                   FontSize="12"
+                                   Foreground="#94A3B8"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+                <!-- NAVEGACION -->
+
+                <StackPanel Grid.Row="1"
+                            Spacing="8">
+
+                    <TextBlock Text="HERRAMIENTAS"
+                               FontSize="11"
+                               FontWeight="Medium"
+                               Foreground="#64748B"
+                               Margin="10,0,0,10"/>
+
+                    <!-- CONSULTA INDIVIDUAL -->
+
+                    <Button Classes="nav active"
+                            x:Name="btnIndividual"
+                            Click="BtnIndividual_Click">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="12">
+
+                            <PathIcon Classes="navIcon"
+                                      Data="F0 M2,3 H22 V17 H2 Z
+                                            M4,5 H20 V15 H4 Z
+                                            M11,17 H13 V20 H11 Z
+                                            M7,20 H17 V22 H7 Z"/>
+
+                            <TextBlock Text="Consulta individual"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- CONSULTA MULTIPLE -->
+
+                    <Button Classes="nav"
+                            x:Name="btnMultiple"
+                            Click="BtnMultiple_Click">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="12">
+
+                            <PathIcon Classes="navIcon"
+                                      Data="F0 M8,2 H16 V9 H8 Z
+                                            M10,4 H14 V7 H10 Z
+                                            M11,9 H13 V12 H11 Z
+                                            M4,12 H20 V14 H4 Z
+                                            M4,14 H6 V16 H4 Z
+                                            M18,14 H20 V16 H18 Z
+                                            M1,16 H9 V23 H1 Z
+                                            M3,18 H7 V21 H3 Z
+                                            M15,16 H23 V23 H15 Z
+                                            M17,18 H21 V21 H17 Z"/>
+
+                            <TextBlock Text="Consulta múltiple"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                </StackPanel>
+
+                <!-- PIE DEL MENU -->
+
+                <StackPanel Grid.Row="2"
+                            Spacing="14">
+
+                    <Border Height="1"
+                            Background="#303948"/>
+
+                    <!-- CONFIGURACION -->
+
+                    <Button Classes="nav"
+                            x:Name="btnConfiguracion"
+                            Click="BtnConfiguracion_Click">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="12">
+
+                            <PathIcon Classes="navIcon"
+                                      Data="F0 M10,2 H14
+                                            L14.6,5
+                                            L16.2,5.7
+                                            L18.8,4
+                                            L21.6,6.8
+                                            L20,9.4
+                                            L20.7,11
+                                            L24,11.6
+                                            V15.6
+                                            L20.7,16.2
+                                            L20,17.8
+                                            L21.6,20.4
+                                            L18.8,23.2
+                                            L16.2,21.6
+                                            L14.6,22.3
+                                            L14,25.6
+                                            H10
+                                            L9.4,22.3
+                                            L7.8,21.6
+                                            L5.2,23.2
+                                            L2.4,20.4
+                                            L4,17.8
+                                            L3.3,16.2
+                                            L0,15.6
+                                            V11.6
+                                            L3.3,11
+                                            L4,9.4
+                                            L2.4,6.8
+                                            L5.2,4
+                                            L7.8,5.7
+                                            L9.4,5 Z
+                                            M12,9.6
+                                            A4,4 0 1 0 12,17.6
+                                            A4,4 0 1 0 12,9.6 Z"/>
+
+                            <TextBlock Text="Configuración"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <!-- IDENTIFICACION DE LA HERRAMIENTA -->
+
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8"
+                                Margin="12,0,0,6">
+
+                        <Ellipse Width="7"
+                                 Height="7"
+                                 Fill="#4ADE80"
+                                 VerticalAlignment="Center"/>
+
+                        <TextBlock Text="Diagnóstico de red"
+                                   Foreground="#8493A8"
+                                   FontSize="11"
+                                   VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ================================== -->
+        <!-- CONTENIDO PRINCIPAL                -->
+        <!-- ================================== -->
+
+        <ContentControl Grid.Column="1"
+                        x:Name="MainContent"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch"/>
+
+    </Grid>
+
+</Window>

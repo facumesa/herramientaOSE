@@ -1,0 +1,412 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:PinguiPro.Models"
+             x:Class="PinguiPro.Views.MultipleView"
+             x:CompileBindings="False">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Margin="32,28,32,20">
+
+        <!-- ENCABEZADO -->
+
+        <StackPanel Grid.Row="0"
+                    Spacing="6"
+                    Margin="0,0,0,14">
+
+            <TextBlock Text="Consulta múltiple"
+                       FontSize="30"
+                       FontWeight="Bold"
+                       Foreground="#F1F5F9"/>
+
+            <TextBlock Text="Consultá varios equipos de la red simultáneamente."
+                       FontSize="14"
+                       Foreground="#94A3B8"/>
+
+        </StackPanel>
+
+        <!-- INGRESO DE EQUIPOS -->
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="2*,*"
+              ColumnSpacing="12"
+              Margin="0,0,0,12">
+
+            <!-- TARJETA DE EQUIPOS -->
+
+            <Border Grid.Column="0"
+                    Background="#171E29"
+                    BorderBrush="#303B4C"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="14">
+
+                <StackPanel Spacing="6">
+
+                    <TextBlock Text="Equipos a consultar"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#F1F5F9"/>
+
+                    <TextBlock Text="Ingresá un equipo por línea."
+                               FontSize="12"
+                               Foreground="#94A3B8"/>
+
+                    <TextBox x:Name="txtEquiposMultiple"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             Height="85"
+                             Padding="10"
+                             FontSize="14"
+                             VerticalContentAlignment="Top"
+                             Background="#1E2633"
+                             BorderBrush="#354156"
+                             Foreground="#E2E8F0"
+                             CornerRadius="8"
+                             Watermark="PC12345&#10;17684&#10;192.0.2.15"/>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- TARJETA DE ACCIONES -->
+
+            <Border Grid.Column="1"
+                    Background="#171E29"
+                    BorderBrush="#303B4C"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="14">
+
+                <StackPanel Spacing="10">
+
+                    <TextBlock Text="Acciones"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               Foreground="#F1F5F9"/>
+
+                    <Button x:Name="btnConsultarTodos"
+                            Click="BtnConsultarTodos_Click"
+                            Content="Consultar todos"
+                            Background="#2563EB"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            CornerRadius="8"
+                            Padding="12"
+                            Cursor="Hand">
+                        <Button.ContentTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </Button.ContentTemplate>
+                    </Button>
+
+                    <Button x:Name="btnLimpiar"
+                            Click="BtnLimpiar_Click"
+                            Classes="action"
+                            Content="Limpiar"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Padding="12">
+                        <Button.ContentTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <PathIcon Width="18" Height="18" VerticalAlignment="Center"
+                                              Data="F0 M3,5 H21 V7 H3 Z M8,1 H16 V5 H14 V3 H10 V5 H8 Z M5,8 H19 L18,23 H6 Z M7,10 L8,21 H16 L17,10 Z M10,11 H12 V19 H10 Z M13,11 H15 V19 H13 Z"/>
+                                    <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </Button.ContentTemplate>
+                    </Button>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+        <!-- RESULTADOS -->
+
+        <Border Grid.Row="2"
+                Background="#171E29"
+                BorderBrush="#303B4C"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="20">
+
+            <Grid RowDefinitions="Auto,*">
+
+                <TextBlock Text="Resultados"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           Foreground="#F1F5F9"
+                           Margin="0,0,0,16"/>
+
+                <DataGrid Grid.Row="1"
+                          x:Name="dgResultados"
+                          PointerPressed="DgResultados_PointerPressed"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserResizeColumns="True"
+                          CanUserSortColumns="True"
+                          SelectionMode="Single"
+                          GridLinesVisibility="Horizontal"
+                          HeadersVisibility="Column"
+                          Background="#171E29"
+                          Foreground="#E2E8F0"
+                          BorderThickness="0"
+                          >
+
+                    <DataGrid.ContextMenu >
+                        <ContextMenu>
+
+                            <MenuItem Header="Copiar nombre"
+                                      Click="MenuCopiarNombre_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M7,6 H22 V23 H7 Z M9,8 H20 V21 H9 Z M2,1 H17 V4 H15 V3 H4 V16 H5 V18 H2 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <MenuItem Header="Copiar IP"
+                                      Click="MenuCopiarIP_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M5,4 H19 V23 H5 Z M7,6 H17 V21 H7 Z M9,1 H15 V8 H9 Z M11,3 H13 V6 H11 Z M9,11 H15 V13 H9 Z M9,16 H15 V18 H9 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <Separator/>
+
+                            <MenuItem Header="Escritorio remoto (RDP)"
+                                      Click="MenuRDP_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M1,2 H23 V17 H1 Z M3,4 H21 V15 H3 Z M11,17 H13 V21 H11 Z M7,21 H17 V23 H7 Z M7,9 H15 L12,6 L13.5,5 L19,10 L13.5,15 L12,13 L15,11 H7 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <MenuItem Header="Abrir C$"
+                                      Click="MenuCarpeta_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M1,4 H10 L13,7 H23 V21 H1 Z M3,6 V19 H21 V9 H12 L9,6 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <MenuItem Header="Abrir CMD"
+                                      Click="MenuCMD_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M1,3 H23 V21 H1 Z M3,5 H21 V19 H3 Z M6,7 L12,12 L6,17 L4.5,15.5 L9,12 L4.5,8.5 Z M13,15 H19 V17 H13 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <MenuItem Header="PsExec"
+                                      Click="MenuPsExec_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M1,3 H23 V21 H1 Z M3,5 H21 V19 H3 Z M7,7 L16,12 L7,17 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <MenuItem Header="PowerShell remoto"
+                                      Click="MenuPowerShell_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M4,3 H24 L20,21 H0 Z M5.5,5 L2.5,19 H18.5 L21.5,5 Z M8,7 L14,12 L6,17 L5,15 L11,12 L7,9 Z M12,15 H17 V17 H12 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <MenuItem Header="Query User"
+                                      Click="MenuQueryUser_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="F0 M9,2 A4,4 0 1 0 9,10 A4,4 0 1 0 9,2 Z M9,4 A2,2 0 1 0 9,8 A2,2 0 1 0 9,4 Z M1,22 V18 A8,8 0 0 1 17,18 V22 Z M3,20 H15 V18 A6,6 0 0 0 3,18 Z M17,3 A4,4 0 0 1 17,11 V9 A2,2 0 0 0 17,5 Z M19,13 Q24,14 24,20 V22 H19 V20 H22 Q22,16 19,15 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                            <Separator/>
+
+                            <MenuItem Header="Volver a consultar"
+                                      Click="MenuReconsultar_Click">
+                                <MenuItem.Icon>
+                                    <PathIcon Width="16" Height="16"
+                                              Data="M20,3 V10 H13 L16,7 A7,7 0 1 0 18,16 L20,17 A9,9 0 1 1 17.5,5.5 Z"/>
+                                </MenuItem.Icon>
+                            </MenuItem>
+
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+
+                    <DataGrid.Columns>
+
+                        <DataGridTextColumn Header="Equipo"
+                                            Binding="{Binding Equipo}"
+                                            Width="140"/>
+
+                        <DataGridTemplateColumn Header="Estado"
+                                                Width="150"
+                                                SortMemberPath="Estado">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="8"
+                                                Margin="12,0"
+                                                VerticalAlignment="Center">
+
+                                        <Ellipse Width="8"
+                                                 Height="8"
+                                                 Fill="{Binding ColorEstado}"
+                                                 VerticalAlignment="Center"/>
+
+                                        <TextBlock Text="{Binding Estado}"
+                                                   Foreground="{Binding ColorEstado}"
+                                                   FontWeight="Medium"
+                                                   VerticalAlignment="Center"/>
+
+                                    </StackPanel>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="IP"
+                                            Binding="{Binding IP}"
+                                            Width="150"/>
+
+                        <DataGridTemplateColumn Header="Usuario"
+                                                Width="130"
+                                                SortMemberPath="Usuario">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <SelectableTextBlock
+                                        Text="{Binding Usuario}"
+                                        TextWrapping="Wrap"
+                                        Foreground="#E2E8F0"
+                                        FontSize="13"
+                                        Margin="10,8"
+                                        VerticalAlignment="Center"
+                                        ToolTip.Tip="{Binding Usuario}"/>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="OU"
+                                                Width="*"
+                                                MinWidth="220"
+                                                SortMemberPath="OU">
+
+                            <DataGridTemplateColumn.CellTemplate>
+
+                                <DataTemplate>
+
+                                    <SelectableTextBlock Text="{Binding OU}"
+                                                         TextWrapping="Wrap"
+                                                         Foreground="#E2E8F0"
+                                                         FontSize="13"
+                                                         Margin="10,8"
+                                                         VerticalAlignment="Center"
+                                                         ToolTip.Tip="{Binding OU}"/>
+
+                                </DataTemplate>
+
+                            </DataGridTemplateColumn.CellTemplate>
+
+                        </DataGridTemplateColumn>
+
+                    </DataGrid.Columns>
+
+
+                </DataGrid>
+
+                <StackPanel Grid.Row="1"
+                            x:Name="panelSinResultados"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            IsHitTestVisible="False"
+                            Spacing="10">
+
+                    <PathIcon Width="40"
+                              Height="40"
+                              Foreground="#64748B"
+                              Data="F0 M8,2 H16 V9 H8 Z M10,4 H14 V7 H10 Z M11,9 H13 V12 H11 Z M4,12 H20 V14 H4 Z M4,14 H6 V16 H4 Z M18,14 H20 V16 H18 Z M1,16 H9 V23 H1 Z M3,18 H7 V21 H3 Z M15,16 H23 V23 H15 Z M17,18 H21 V21 H17 Z"/>
+
+                    <TextBlock Text="Todavía no hay resultados"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="#CBD5E1"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Ingresá los equipos para comenzar la consulta."
+                               FontSize="13"
+                               Foreground="#64748B"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- BARRA DE ESTADO -->
+
+        <StackPanel Grid.Row="3"
+                    Spacing="8"
+                    Margin="0,12,0,0">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+
+                    <Ellipse x:Name="elProgreso"
+                             Width="8"
+                             Height="8"
+                             Fill="#4ADE80"
+                             VerticalAlignment="Center"/>
+
+                    <TextBlock x:Name="txtBarraEstado"
+                               Text="Listo para consultar"
+                               FontSize="12"
+                               Foreground="#94A3B8"/>
+
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           x:Name="txtPorcentaje"
+                           Text="0%"
+                           FontSize="12"
+                           Foreground="#94A3B8"
+                           IsVisible="False"/>
+
+            </Grid>
+
+            <ProgressBar x:Name="pbConsultas"
+                         Minimum="0"
+                         Maximum="100"
+                         Value="0"
+                         Height="6"
+                         Foreground="#2563EB"
+                         Background="#252E3D"
+                         IsVisible="False"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

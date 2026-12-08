@@ -1,0 +1,294 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PinguiPro.Views.SettingsView">
+
+    <UserControl.Styles>
+
+        <Style Selector="Border.settingsCard">
+            <Setter Property="Background" Value="#171E29"/>
+            <Setter Property="BorderBrush" Value="#303B4C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+
+        <Style Selector="TextBlock.settingsTitle">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+        </Style>
+
+        <Style Selector="TextBlock.settingsLabel">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+        </Style>
+
+        <Style Selector="TextBlock.settingsDescription">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style Selector="Border.settingsDivider">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Background" Value="#303B4C"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Margin="32,28,32,20">
+
+        <!-- ENCABEZADO -->
+
+        <StackPanel Grid.Row="0"
+                    Spacing="5"
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="Configuración"
+                       FontSize="30"
+                       FontWeight="SemiBold"
+                       Foreground="#F1F5F9"/>
+
+            <TextBlock Text="Personalizá el funcionamiento de Pingui Pro."
+                       FontSize="14"
+                       Foreground="#94A3B8"/>
+
+        </StackPanel>
+
+        <!-- CONTENIDO -->
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel Spacing="16">
+
+                <!-- RENDIMIENTO -->
+
+                <Border Classes="settingsCard">
+
+                    <StackPanel Spacing="16">
+
+                        <TextBlock Text="Rendimiento"
+                                   Classes="settingsTitle"/>
+
+                        <Border Classes="settingsDivider"/>
+
+                        <!-- CONSULTAS SIMULTÁNEAS -->
+
+                        <Grid ColumnDefinitions="*,160"
+                              ColumnSpacing="16">
+
+                            <StackPanel Spacing="4"
+                                        VerticalAlignment="Center">
+
+                                <TextBlock Text="Consultas simultáneas"
+                                           Classes="settingsLabel"/>
+
+                                <TextBlock Text="Cantidad máxima de equipos consultados en paralelo."
+                                           Classes="settingsDescription"/>
+
+                            </StackPanel>
+
+                            <NumericUpDown Grid.Column="1"
+                                           x:Name="numConsultas"
+                                           Minimum="1"
+                                           Maximum="10"
+                                           Increment="1"
+                                           Value="5"
+                                           FormatString="0"
+                                           VerticalAlignment="Center"/>
+
+                        </Grid>
+
+                        <Border Classes="settingsDivider"/>
+
+                        <!-- TIMEOUT PING -->
+
+                        <Grid ColumnDefinitions="*,160"
+                              ColumnSpacing="16">
+
+                            <StackPanel Spacing="4"
+                                        VerticalAlignment="Center">
+
+                                <TextBlock Text="Tiempo de espera del ping"
+                                           Classes="settingsLabel"/>
+
+                                <TextBlock Text="Tiempo máximo de respuesta en milisegundos."
+                                           Classes="settingsDescription"/>
+
+                            </StackPanel>
+
+                            <NumericUpDown Grid.Column="1"
+                                           x:Name="numTimeoutPing"
+                                           Minimum="100"
+                                           Maximum="10000"
+                                           Increment="100"
+                                           Value="1000"
+                                           FormatString="0"
+                                           VerticalAlignment="Center"/>
+
+                        </Grid>
+
+                        <Border Classes="settingsDivider"/>
+
+                        <!-- TIMEOUT QUERY USER -->
+
+                        <Grid ColumnDefinitions="*,160"
+                              ColumnSpacing="16">
+
+                            <StackPanel Spacing="4"
+                                        VerticalAlignment="Center">
+
+                                <TextBlock Text="Tiempo de espera de Query User"
+                                           Classes="settingsLabel"/>
+
+                                <TextBlock Text="Tiempo máximo para obtener los usuarios conectados, en milisegundos."
+                                           Classes="settingsDescription"/>
+
+                            </StackPanel>
+
+                            <NumericUpDown Grid.Column="1"
+                                           x:Name="numTimeoutQueryUser"
+                                           Minimum="1000"
+                                           Maximum="30000"
+                                           Increment="500"
+                                           Value="5000"
+                                           FormatString="0"
+                                           VerticalAlignment="Center"/>
+
+                        </Grid>
+
+                        <Border Classes="settingsDivider"/>
+
+                        <!-- REINTENTO DNS -->
+
+                        <Grid ColumnDefinitions="*,160"
+                              ColumnSpacing="16">
+
+                            <StackPanel Spacing="4"
+                                        VerticalAlignment="Center">
+
+                                <TextBlock Text="Reintentar resolución DNS"
+                                           Classes="settingsLabel"/>
+
+                                <TextBlock Text="Realizar un segundo intento si falla la resolución del equipo."
+                                           Classes="settingsDescription"/>
+
+                            </StackPanel>
+
+                            <ToggleSwitch Grid.Column="1"
+                                          x:Name="swReintentarDNS"
+                                          IsChecked="True"
+                                          OnContent=""
+                                          OffContent=""
+                                          Width="44"
+                                          MinWidth="0"
+                                          Padding="0"
+                                          HorizontalAlignment="Right"
+                                          VerticalAlignment="Center"/>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- HERRAMIENTAS EXTERNAS -->
+
+                <Border Classes="settingsCard">
+
+                    <StackPanel Spacing="12">
+
+                        <TextBlock Text="Herramientas externas"
+                                   Classes="settingsTitle"/>
+
+                        <Border Classes="settingsDivider"/>
+
+                        <TextBlock Text="Ubicación de PsExec"
+                                   Classes="settingsLabel"/>
+
+                        <TextBox x:Name="txtRutaPsExec"
+                                 Watermark="Detección automática"
+                                 Background="#1E2633"
+                                 BorderBrush="#354156"
+                                 Padding="10"
+                                 CornerRadius="8"/>
+
+                        <TextBlock Text="Si se deja vacío, Pingui Pro buscará PsExec automáticamente."
+                                   Classes="settingsDescription"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ACERCA DE -->
+
+                <Border Classes="settingsCard">
+
+                    <StackPanel Spacing="10">
+
+                        <TextBlock Text="Acerca de"
+                                   Classes="settingsTitle"/>
+
+                        <Border Classes="settingsDivider"/>
+
+                        <TextBlock Text="Pingui Pro"
+                                   FontSize="22"
+                                   FontWeight="SemiBold"
+                                   Foreground="#F1F5F9"/>
+
+                        <TextBlock Text="Versión 2.0"
+                                   Foreground="#60A5FA"
+                                   FontSize="13"/>
+
+                        <TextBlock Text="Herramienta de diagnóstico y administración de equipos."
+                                   Classes="settingsDescription"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+        <!-- BOTONES INFERIORES -->
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="10"
+              Margin="0,16,0,0">
+
+            <TextBlock x:Name="txtEstadoConfiguracion"
+                       Text="Configuración actual"
+                       FontSize="12"
+                       Foreground="#94A3B8"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center"/>
+
+            <Button Grid.Column="1"
+                    x:Name="btnRestaurar"
+                    Content="Restaurar valores"
+                    Classes="action"
+                    Click="BtnRestaurar_Click"
+                    Padding="14,10"/>
+
+            <Button Grid.Column="2"
+                    x:Name="btnGuardar"
+                    Content="Guardar configuración"
+                    Click="BtnGuardar_Click"
+                    Background="#2563EB"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    CornerRadius="8"
+                    Padding="14,10"
+                    Cursor="Hand"/>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>
