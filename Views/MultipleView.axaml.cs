@@ -11,6 +11,8 @@ using Avalonia.Media;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 using Avalonia.Input.Platform;
+using Avalonia.Platform.Storage;
+using System.IO;
 
 namespace PinguiPro.Views;
 
@@ -24,12 +26,29 @@ public partial class MultipleView : UserControl
         _resultados = new();
 
     private bool _consultando = false;
+    private readonly ExportacionService _exportacionService = new();
+
+    private readonly ObservableCollection<EquipoResultado>
+        _resultadosFiltrados = new();
+
+    private string _filtroActual = "Todos";
+
+    private bool _exportando = false;
 
     public MultipleView()
     {
         InitializeComponent();
 
-        dgResultados.ItemsSource = _resultados;
+        dgResultados.ItemsSource = _resultadosFiltrados;
+
+        btnFiltroTodos.Click += Filtro_Click;
+        btnFiltroEnLinea.Click += Filtro_Click;
+        btnFiltroSinConexion.Click += Filtro_Click;
+        btnFiltroSinDNS.Click += Filtro_Click;
+        btnFiltroNoExiste.Click += Filtro_Click;
+        btnFiltroOtros.Click += Filtro_Click;
+
+        btnExportarCsv.Click += BtnExportarCsv_Click;
 
         _resultados.CollectionChanged += (_, _) =>
         {
@@ -41,10 +60,112 @@ public partial class MultipleView : UserControl
 
     private void ActualizarVistaResultados()
     {
-        bool hayResultados = _resultados.Count > 0;
+        // Actualizar contadores.
+        txtCantidadTodos.Text =
+            _resultados.Count.ToString();
+
+        txtCantidadEnLinea.Text =
+            _resultados.Count(r => r.Estado == "En línea").ToString();
+
+        txtCantidadSinConexion.Text =
+            _resultados.Count(r => r.Estado == "Sin conexión").ToString();
+
+        txtCantidadSinDNS.Text =
+            _resultados.Count(r => r.Estado == "Sin DNS").ToString();
+
+        txtCantidadNoExiste.Text =
+            _resultados.Count(r => r.Estado == "No existe").ToString();
+
+        txtCantidadOtros.Text =
+            _resultados.Count(r => EsOtroEstado(r.Estado)).ToString();
+
+        // Aplicar el filtro seleccionado.
+        AplicarFiltro();
+    }
+
+    private bool EsOtroEstado(string estado)
+    {
+        return estado != "En línea"
+            && estado != "Sin conexión"
+            && estado != "Sin DNS"
+            && estado != "No existe";
+    }
+
+    private void AplicarFiltro()
+    {
+        var filtrados = _resultados.Where(r =>
+            _filtroActual switch
+            {
+                "Todos" => true,
+                "Otros" => EsOtroEstado(r.Estado),
+                _ => r.Estado == _filtroActual
+            }).ToArray();
+
+        // Quitar únicamente los resultados que ya no coinciden.
+        for (int i = _resultadosFiltrados.Count - 1; i >= 0; i--)
+        {
+            if (!filtrados.Contains(_resultadosFiltrados[i]))
+            {
+                _resultadosFiltrados.RemoveAt(i);
+            }
+        }
+
+        // Incorporar los nuevos resultados.
+        foreach (var resultado in filtrados)
+        {
+            if (!_resultadosFiltrados.Contains(resultado))
+            {
+                _resultadosFiltrados.Add(resultado);
+            }
+        }
+
+        bool hayResultados = _resultadosFiltrados.Count > 0;
 
         panelSinResultados.IsVisible = !hayResultados;
         dgResultados.IsVisible = hayResultados;
+
+        btnExportarCsv.IsEnabled =
+            hayResultados && !_consultando && !_exportando;
+
+        txtResultadosVisibles.Text =
+            $"Mostrando {_resultadosFiltrados.Count} " +
+            $"de {_resultados.Count} equipos";
+    }
+
+    private void Filtro_Click(object? sender, RoutedEventArgs e)
+    {
+        if (sender is Button boton &&
+            boton.Tag is string filtro)
+        {
+            SeleccionarFiltro(filtro);
+        }
+    }
+
+    private void SeleccionarFiltro(string filtro)
+    {
+        _filtroActual = filtro;
+
+        Button[] botones =
+        {
+        btnFiltroTodos,
+        btnFiltroEnLinea,
+        btnFiltroSinConexion,
+        btnFiltroSinDNS,
+        btnFiltroNoExiste,
+        btnFiltroOtros
+    };
+
+        foreach (var boton in botones)
+        {
+            boton.Classes.Remove("activo");
+
+            if (boton.Tag?.ToString() == filtro)
+            {
+                boton.Classes.Add("activo");
+            }
+        }
+
+        AplicarFiltro();
     }
 
     private async void BtnConsultarTodos_Click(
@@ -79,6 +200,8 @@ public partial class MultipleView : UserControl
         _consultando = true;
 
         _resultados.Clear();
+
+        SeleccionarFiltro("Todos");
 
         btnConsultarTodos.IsEnabled = false;
         btnLimpiar.IsEnabled = false;
@@ -160,6 +283,7 @@ public partial class MultipleView : UserControl
             txtEquiposMultiple.IsEnabled = true;
 
             btnConsultarTodos.Content = "Consultar todos";
+            ActualizarVistaResultados();
         }
     }
 
@@ -171,6 +295,7 @@ public partial class MultipleView : UserControl
 
         txtEquiposMultiple.Clear();
         _resultados.Clear();
+        SeleccionarFiltro("Todos");
 
         pbConsultas.Value = 0;
         pbConsultas.IsVisible = false;
@@ -333,6 +458,77 @@ public partial class MultipleView : UserControl
         catch (Exception ex)
         {
             txtBarraEstado.Text = $"Error: {ex.Message}";
+        }
+    }
+
+    private async void BtnExportarCsv_Click(
+    object? sender, RoutedEventArgs e)
+    {
+        if (_consultando || _exportando ||
+            _resultadosFiltrados.Count == 0)
+            return;
+
+        var topLevel = TopLevel.GetTopLevel(this);
+
+        if (topLevel == null)
+            return;
+
+        // Capturar los resultados del filtro actual.
+        var resultados = _resultadosFiltrados.ToArray();
+
+        _exportando = true;
+        btnExportarCsv.IsEnabled = false;
+
+        try
+        {
+            var archivo = await topLevel.StorageProvider
+                .SaveFilePickerAsync(new FilePickerSaveOptions
+                {
+                    Title = "Exportar resultados",
+
+                    SuggestedFileName =
+                        $"PinguiPro_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.csv",
+
+                    DefaultExtension = "csv",
+
+                    ShowOverwritePrompt = true,
+
+                    FileTypeChoices = new[]
+                    {
+                    new FilePickerFileType("Archivo CSV")
+                    {
+                        Patterns = new[] { "*.csv" }
+                    }
+                    }
+                });
+
+            if (archivo == null)
+                return;
+
+            await using var stream = await archivo.OpenWriteAsync();
+
+            if (stream.CanSeek)
+            {
+                stream.SetLength(0);
+            }
+
+            await _exportacionService.ExportarCsvAsync(
+                stream,
+                resultados);
+
+            txtBarraEstado.Text =
+                $"{resultados.Length} equipos exportados correctamente.";
+        }
+        catch (Exception ex)
+        {
+            txtBarraEstado.Text =
+                $"Error al exportar: {ex.Message}";
+        }
+        finally
+        {
+            _exportando = false;
+
+            ActualizarVistaResultados();
         }
     }
 }

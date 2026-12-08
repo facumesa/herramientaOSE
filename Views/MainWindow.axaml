@@ -107,7 +107,7 @@
                                    FontWeight="Bold"
                                    Foreground="#F1F5F9"/>
 
-                        <TextBlock Text="Versión 2.0"
+                        <TextBlock Text="Versión 2.1"
                                    FontSize="12"
                                    Foreground="#94A3B8"/>
 

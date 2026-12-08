@@ -2,14 +2,14 @@
   <img src="Assets/PinguiPro.png" alt="Pingui Pro" width="130">
 </p>
 
-<h1 align="center">Pingui Pro 2.0</h1>
+<h1 align="center">Pingui Pro 2.1</h1>
 
 <p align="center">
   Herramienta de diagnóstico y administración de equipos en red.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Versión-2.0-blue">
+  <img src="https://img.shields.io/badge/Versión-2.1-blue">
   <img src="https://img.shields.io/badge/.NET-10-512BD4">
   <img src="https://img.shields.io/badge/Lenguaje-C%23-239120">
   <img src="https://img.shields.io/badge/Plataforma-Windows-0078D6">
@@ -198,7 +198,7 @@ Desarrollador de Pingui Pro.
 <p align="center">
   <img src="Assets/PinguiPro.png" alt="Pingui Pro" width="45">
   <br>
-  <b>Pingui Pro 2.0</b>
+  <b>Pingui Pro 2.1</b>
   <br>
   Diagnóstico y administración de equipos.
 </p>

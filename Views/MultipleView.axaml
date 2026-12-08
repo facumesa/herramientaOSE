@@ -4,6 +4,26 @@
              x:Class="PinguiPro.Views.MultipleView"
              x:CompileBindings="False">
 
+    <UserControl.Styles>
+
+        <Style Selector="Button.filtro">
+            <Setter Property="Background" Value="#1E2633"/>
+            <Setter Property="BorderBrush" Value="#303B4C"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="8,10"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style Selector="Button.filtro.activo">
+            <Setter Property="Background" Value="#203654"/>
+            <Setter Property="BorderBrush" Value="#60A5FA"/>
+        </Style>
+
+    </UserControl.Styles>
+
     <Grid RowDefinitions="Auto,Auto,*,Auto"
           Margin="32,28,32,20">
 
@@ -137,15 +157,199 @@
                 CornerRadius="12"
                 Padding="20">
 
-            <Grid RowDefinitions="Auto,*">
+            <Grid RowDefinitions="Auto,Auto,Auto,*">
 
-                <TextBlock Text="Resultados"
-                           FontSize="18"
-                           FontWeight="SemiBold"
-                           Foreground="#F1F5F9"
-                           Margin="0,0,0,16"/>
+                <!-- ENCABEZADO DE RESULTADOS -->
 
-                <DataGrid Grid.Row="1"
+                <Grid Grid.Row="0"
+                      ColumnDefinitions="*,Auto"
+                      Margin="0,0,0,14">
+
+                    <TextBlock Text="Resultados"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#F1F5F9"
+                               VerticalAlignment="Center"/>
+
+                    <Button Grid.Column="1"
+                            x:Name="btnExportarCsv"
+                            Classes="action"
+                            IsEnabled="False"
+                            Padding="12,8">
+
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="8">
+
+                            <PathIcon Width="18"
+                                      Height="18"
+                                      Data="F0 M11,2 H13 V13 L17,9 L19,11 L12,18 L5,11 L7,9 L11,13 Z M3,17 H5 V21 H19 V17 H21 V23 H3 Z"/>
+
+                            <TextBlock Text="Exportar CSV"
+                                       VerticalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                </Grid>
+
+                <!-- FILTROS -->
+
+                <Grid Grid.Row="1"
+                      ColumnDefinitions="*,*,*,*,*,*"
+                      ColumnSpacing="8"
+                      Margin="0,0,0,12">
+
+                    <Button Grid.Column="0"
+                            x:Name="btnFiltroTodos"
+                            Classes="filtro activo"
+                            Tag="Todos">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock x:Name="txtCantidadTodos"
+                                       Text="0"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#60A5FA"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="Todos"
+                                       FontSize="11"
+                                       Foreground="#CBD5E1"
+                                       HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <Button Grid.Column="1"
+                            x:Name="btnFiltroEnLinea"
+                            Classes="filtro"
+                            Tag="En línea">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock x:Name="txtCantidadEnLinea"
+                                       Text="0"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#4ADE80"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="En línea"
+                                       FontSize="11"
+                                       Foreground="#CBD5E1"
+                                       HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            x:Name="btnFiltroSinConexion"
+                            Classes="filtro"
+                            Tag="Sin conexión">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock x:Name="txtCantidadSinConexion"
+                                       Text="0"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#F87171"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="Sin conexión"
+                                       FontSize="11"
+                                       Foreground="#CBD5E1"
+                                       HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <Button Grid.Column="3"
+                            x:Name="btnFiltroSinDNS"
+                            Classes="filtro"
+                            Tag="Sin DNS">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock x:Name="txtCantidadSinDNS"
+                                       Text="0"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#FB923C"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="Sin DNS"
+                                       FontSize="11"
+                                       Foreground="#CBD5E1"
+                                       HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <Button Grid.Column="4"
+                            x:Name="btnFiltroNoExiste"
+                            Classes="filtro"
+                            Tag="No existe">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock x:Name="txtCantidadNoExiste"
+                                       Text="0"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#FBBF24"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="No existe"
+                                       FontSize="11"
+                                       Foreground="#CBD5E1"
+                                       HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                    <Button Grid.Column="5"
+                            x:Name="btnFiltroOtros"
+                            Classes="filtro"
+                            Tag="Otros">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock x:Name="txtCantidadOtros"
+                                       Text="0"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       Foreground="#94A3B8"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="Otros"
+                                       FontSize="11"
+                                       Foreground="#CBD5E1"
+                                       HorizontalAlignment="Center"/>
+
+                        </StackPanel>
+
+                    </Button>
+
+                </Grid>
+
+                <!-- CANTIDAD DE RESULTADOS VISIBLES -->
+
+                <TextBlock Grid.Row="2"
+                           x:Name="txtResultadosVisibles"
+                           Text="Mostrando 0 de 0 equipos"
+                           FontSize="12"
+                           Foreground="#94A3B8"
+                           Margin="0,0,0,10"/>
+
+                <DataGrid Grid.Row="3"
                           x:Name="dgResultados"
                           PointerPressed="DgResultados_PointerPressed"
                           AutoGenerateColumns="False"
@@ -334,7 +538,7 @@
 
                 </DataGrid>
 
-                <StackPanel Grid.Row="1"
+                <StackPanel Grid.Row="3"
                             x:Name="panelSinResultados"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"

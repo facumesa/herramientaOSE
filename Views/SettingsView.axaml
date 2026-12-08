@@ -240,7 +240,7 @@
                                    FontWeight="SemiBold"
                                    Foreground="#F1F5F9"/>
 
-                        <TextBlock Text="Versión 2.0"
+                        <TextBlock Text="Versión 2.1"
                                    Foreground="#60A5FA"
                                    FontSize="13"/>
 
